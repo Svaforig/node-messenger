@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PRIVATE_NODE</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Левая панель -->
+        <aside class="sidebar">
+            <div class="search-wrap">
+                <input type="text" placeholder="ПОИСК">
+            </div>
+            <div class="chat-card active">
+                <div class="avatar">А</div>
+                <div class="info">
+                    <b>АЛЕКСАНДР</b><br>
+                    <small>ШИФРОВАНИЕ ВКЛЮЧЕНО</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основной чат -->
+        <main class="chat-view">
+            <header class="header">
+                <b>АЛЕКСАНДР</b>
+                <button class="call-btn" onclick="startCall()">🎥</button>
+            </header>
+
+            <div class="feed" id="chat-feed">
+                <!-- Сюда прилетают сообщения -->
+            </div>
+
+            <footer class="footer">
+                <input type="text" id="msg-input" placeholder="НАПИСАТЬ СООБЩЕНИЕ..." autocomplete="off">
+                <button class="send-btn" onclick="send()">➔</button>
+            </footer>
+
+            <!-- Окно видео звонка -->
+            <div id="video-ui" class="video-overlay">
+                <video id="v-stream" autoplay playsinline></video>
+                <button class="hangup" onclick="stopCall()">ЗАВЕРШИТЬ</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

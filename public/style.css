@@ -1,0 +1,71 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html { 
+    height: 100vh; background: #000; color: #fff; 
+    font-family: -apple-system, sans-serif; overflow: hidden; 
+}
+
+.app-container { display: flex; height: 100vh; width: 100vw; }
+
+/* Sidebar */
+.sidebar { 
+    width: 300px; background: #0f0f0f; border-right: 1px solid #222; 
+    display: flex; flex-direction: column; flex-shrink: 0;
+}
+.search-wrap { padding: 20px; }
+.search-wrap input { 
+    width: 100%; background: #1a1a1a; border: none; padding: 10px; 
+    color: #fff; border-radius: 8px; outline: none; font-weight: 700; text-transform: uppercase;
+}
+.chat-card { 
+    margin: 0 10px; padding: 15px; display: flex; align-items: center; gap: 15px; 
+    background: #3390ec; border-radius: 12px; cursor: pointer; 
+}
+.avatar { 
+    width: 45px; height: 45px; background: #555; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; font-weight: 900; 
+}
+.info b { font-size: 15px; font-weight: 900; text-transform: uppercase; }
+.info small { font-size: 10px; opacity: 0.8; text-transform: uppercase; }
+
+/* Chat View */
+.chat-view { flex: 1; display: flex; flex-direction: column; position: relative; background: #000; }
+.header { 
+    padding: 15px 30px; border-bottom: 1px solid #222; 
+    display: flex; justify-content: space-between; align-items: center; text-transform: uppercase;
+}
+.call-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #fff; }
+
+.feed { 
+    flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    background: url('https://user-images.githubusercontent.com');
+    background-size: 400px;
+}
+
+/* Сообщения */
+.bubble { 
+    max-width: 75%; padding: 10px 15px; border-radius: 15px; font-size: 16px; font-weight: 600; 
+}
+.out { align-self: flex-end; background: #2b5278; border-bottom-right-radius: 2px; }
+.in { align-self: flex-start; background: #212121; border-bottom-left-radius: 2px; }
+
+/* Footer */
+.footer { 
+    padding: 20px 30px; border-top: 1px solid #222; 
+    display: flex; align-items: center; gap: 20px; background: #0a0a0a;
+}
+#msg-input { 
+    flex: 1; background: none; border: none; color: #fff; 
+    font-size: 16px; font-weight: 600; outline: none; 
+}
+.send-btn { background: none; border: none; color: #3390ec; font-size: 26px; cursor: pointer; }
+
+/* Video Overlay */
+.video-overlay { 
+    display: none; position: absolute; inset: 0; background: #000; z-index: 100; 
+}
+#v-stream { width: 100%; height: 100%; object-fit: cover; }
+.hangup { 
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); 
+    background: #ff3b30; color: #fff; border: none; padding: 15px 40px; 
+    border-radius: 30px; font-weight: 900; cursor: pointer; text-transform: uppercase;
+}
